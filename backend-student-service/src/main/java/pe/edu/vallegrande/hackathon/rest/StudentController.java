@@ -1,4 +1,4 @@
-package pe.edu.vallegrande.hackathon.student;
+package pe.edu.vallegrande.hackathon.rest;
 
 import jakarta.validation.Valid;
 import java.net.URI;
@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import pe.edu.vallegrande.hackathon.dto.StudentRequest;
+import pe.edu.vallegrande.hackathon.dto.StudentResponse;
+import pe.edu.vallegrande.hackathon.service.StudentService;
 
 @RestController
 @RequestMapping("/v1/api/student")

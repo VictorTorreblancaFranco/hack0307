@@ -1,6 +1,7 @@
-package pe.edu.vallegrande.hackathon.student;
+package pe.edu.vallegrande.hackathon.dto;
 
 import java.time.LocalDate;
+import pe.edu.vallegrande.hackathon.model.Student;
 
 public record StudentResponse(
         Long id,
@@ -12,7 +13,7 @@ public record StudentResponse(
         boolean active
 ) {
 
-    static StudentResponse from(Student student) {
+    public static StudentResponse from(Student student) {
         return new StudentResponse(
                 student.getId(),
                 student.getDni(),

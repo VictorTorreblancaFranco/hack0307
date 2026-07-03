@@ -14,14 +14,15 @@ dockerhub-user/hf-241-01-victor-torreblanca
 
 Cambia `dockerhub-user` por tu usuario real de Docker Hub en:
 
-- `pom.xml`
-- `docker-compose.yml`
+- `backend-student-service/pom.xml`
+- `backend-student-service/docker-compose.yml`
 - `k8s/victor-as241-deployment.yml`
 
 Comandos:
 
 ```bash
 docker login
+cd backend-student-service
 docker build -t TU_USUARIO/hf-241-01-victor-torreblanca:latest .
 docker push TU_USUARIO/hf-241-01-victor-torreblanca:latest
 ```

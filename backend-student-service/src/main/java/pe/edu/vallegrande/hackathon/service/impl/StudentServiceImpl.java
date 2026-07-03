@@ -1,4 +1,4 @@
-package pe.edu.vallegrande.hackathon.student;
+package pe.edu.vallegrande.hackathon.service.impl;
 
 import java.util.List;
 import org.slf4j.Logger;
@@ -7,18 +7,24 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import pe.edu.vallegrande.hackathon.dto.StudentRequest;
+import pe.edu.vallegrande.hackathon.dto.StudentResponse;
+import pe.edu.vallegrande.hackathon.model.Student;
+import pe.edu.vallegrande.hackathon.repository.StudentRepository;
+import pe.edu.vallegrande.hackathon.service.StudentService;
 
 @Service
-public class StudentService {
+public class StudentServiceImpl implements StudentService {
 
-    private static final Logger log = LoggerFactory.getLogger(StudentService.class);
+    private static final Logger log = LoggerFactory.getLogger(StudentServiceImpl.class);
 
     private final StudentRepository repository;
 
-    public StudentService(StudentRepository repository) {
+    public StudentServiceImpl(StudentRepository repository) {
         this.repository = repository;
     }
 
+    @Override
     @Transactional(readOnly = true)
     public List<StudentResponse> findAll() {
         log.info("Invocar listado de estudiantes");
@@ -27,6 +33,7 @@ public class StudentService {
                 .toList();
     }
 
+    @Override
     @Transactional(readOnly = true)
     public StudentResponse findById(Long id) {
         Student student = getStudent(id);
@@ -35,6 +42,7 @@ public class StudentService {
         return StudentResponse.from(student);
     }
 
+    @Override
     @Transactional
     public StudentResponse create(StudentRequest request) {
         if (repository.existsByDni(request.dni())) {
@@ -50,6 +58,7 @@ public class StudentService {
         return StudentResponse.from(saved);
     }
 
+    @Override
     @Transactional
     public StudentResponse update(Long id, StudentRequest request) {
         Student student = getStudent(id);
@@ -66,6 +75,7 @@ public class StudentService {
         return StudentResponse.from(updated);
     }
 
+    @Override
     @Transactional
     public void delete(Long id) {
         Student student = getStudent(id);
@@ -75,6 +85,7 @@ public class StudentService {
                 student.getId(), student.getDni(), student.getFirstName(), student.getLastName(), student.getPromotion());
     }
 
+    @Override
     @Transactional
     public StudentResponse restore(Long id) {
         Student student = getStudent(id);

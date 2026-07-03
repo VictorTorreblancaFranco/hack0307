@@ -5,12 +5,14 @@ Usa este archivo si te bloqueas durante la revision.
 ## 1. Verificar que compila
 
 ```bash
+cd backend-student-service
 mvn test
 ```
 
 ## 2. Levantar Spring Boot local
 
 ```bash
+cd backend-student-service
 mvn spring-boot:run
 ```
 
@@ -69,6 +71,7 @@ Debe responder `400` con errores por campo.
 ## 9. Docker Compose
 
 ```bash
+cd backend-student-service
 docker compose up -d --build
 docker compose ps
 ```

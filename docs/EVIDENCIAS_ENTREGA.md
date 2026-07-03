@@ -4,7 +4,7 @@
 
 Capturas recomendadas:
 
-- Terminal con `mvn spring-boot:run`.
+- Terminal dentro de `backend-student-service` con `mvn spring-boot:run`.
 - Navegador con `http://localhost:8090/v1/api/student`.
 - Terminal con `curl http://localhost:8090/v1/api/student`.
 
@@ -23,7 +23,7 @@ Checklist:
 
 Capturas recomendadas:
 
-- `docker compose ps`
+- `docker compose ps` dentro de `backend-student-service`.
 - Navegador con `http://localhost:8091/v1/api/student`
 - Navegador con `http://localhost:8092/v1/api/student`
 

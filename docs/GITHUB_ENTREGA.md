@@ -36,6 +36,7 @@ Verifica:
 
 ```bash
 git status --short
+cd backend-student-service
 mvn test
 ```
 
@@ -58,9 +59,9 @@ git remote set-url origin URL_DEL_REPOSITORIO
 - `README.md`
 - `GUIA_MANANA.md`
 - `docs/`
-- `src/`
-- `Dockerfile`
-- `docker-compose.yml`
+- `backend-student-service/src/`
+- `backend-student-service/Dockerfile`
+- `backend-student-service/docker-compose.yml`
 - `k8s/`
 - `inn/`
 - `outputs/aps_backlog/SIGE-PVM_Backlog_PMBOK.xlsx`

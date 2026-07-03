@@ -23,6 +23,7 @@ Abre terminal en:
 
 ```bash
 cd /Users/victortorreblanca/Documents/hackaton
+cd backend-student-service
 ```
 
 Prueba que todo sigue vivo:
@@ -61,16 +62,19 @@ No entres en panico. La estructura actual es `student`.
 Archivos que se cambian:
 
 ```text
-src/main/java/pe/edu/vallegrande/hackathon/student/
+backend-student-service/src/main/java/pe/edu/vallegrande/hackathon/
 ```
 
 Lo importante:
 
-- `Student.java`: campos de la tabla.
-- `StudentRequest.java`: campos que entran por POST/PUT.
-- `StudentResponse.java`: campos que salen en JSON.
-- `StudentController.java`: ruta del endpoint.
-- `data.sql`: datos iniciales.
+- `model/Student.java`: campos de la tabla.
+- `dto/StudentRequest.java`: campos que entran por POST/PUT.
+- `dto/StudentResponse.java`: campos que salen en JSON.
+- `rest/StudentController.java`: ruta del endpoint.
+- `service/StudentService.java`: contrato del CRUD.
+- `service/impl/StudentServiceImpl.java`: logica del CRUD.
+- `repository/StudentRepository.java`: acceso a datos.
+- `backend-student-service/src/main/resources/data.sql`: datos iniciales.
 
 Ejemplo: si piden vehiculos, puedes cambiar:
 
@@ -195,11 +199,11 @@ Si el caso cambia, reutiliza el formato: cambia epicas, historias, responsables 
 
 Respira y busca la parte parecida:
 
-- Endpoint o API: `StudentController.java`
-- Campos: `Student.java`
-- Datos iniciales: `data.sql`
-- Puerto: `src/main/resources/application.yml`
-- Docker: `docker-compose.yml`
+- Endpoint o API: `backend-student-service/src/main/java/pe/edu/vallegrande/hackathon/rest/StudentController.java`
+- Campos: `backend-student-service/src/main/java/pe/edu/vallegrande/hackathon/model/Student.java`
+- Datos iniciales: `backend-student-service/src/main/resources/data.sql`
+- Puerto: `backend-student-service/src/main/resources/application.yml`
+- Docker: `backend-student-service/docker-compose.yml`
 - Kubernetes: `k8s/`
 - BI: `inn/`
 - PMBOK: `outputs/aps_backlog/`

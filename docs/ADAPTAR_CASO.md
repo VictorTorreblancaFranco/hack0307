@@ -21,12 +21,13 @@ plate, brand, model, type, date
 Archivos a tocar:
 
 ```text
-src/main/java/pe/edu/vallegrande/hackathon/student/Student.java
-src/main/java/pe/edu/vallegrande/hackathon/student/StudentRequest.java
-src/main/java/pe/edu/vallegrande/hackathon/student/StudentResponse.java
-src/main/java/pe/edu/vallegrande/hackathon/student/StudentService.java
-src/main/resources/data.sql
-src/test/java/pe/edu/vallegrande/hackathon/student/StudentControllerTest.java
+backend-student-service/src/main/java/pe/edu/vallegrande/hackathon/model/Student.java
+backend-student-service/src/main/java/pe/edu/vallegrande/hackathon/dto/StudentRequest.java
+backend-student-service/src/main/java/pe/edu/vallegrande/hackathon/dto/StudentResponse.java
+backend-student-service/src/main/java/pe/edu/vallegrande/hackathon/service/StudentService.java
+backend-student-service/src/main/java/pe/edu/vallegrande/hackathon/service/impl/StudentServiceImpl.java
+backend-student-service/src/main/resources/data.sql
+backend-student-service/src/test/java/pe/edu/vallegrande/hackathon/rest/StudentControllerTest.java
 ```
 
 ## Si cambian el endpoint
@@ -34,7 +35,7 @@ src/test/java/pe/edu/vallegrande/hackathon/student/StudentControllerTest.java
 Archivo:
 
 ```text
-src/main/java/pe/edu/vallegrande/hackathon/student/StudentController.java
+backend-student-service/src/main/java/pe/edu/vallegrande/hackathon/rest/StudentController.java
 ```
 
 Cambiar:
@@ -64,7 +65,7 @@ docs/COMANDOS_RAPIDOS.md
 Archivo:
 
 ```text
-src/main/resources/application.yml
+backend-student-service/src/main/resources/application.yml
 ```
 
 Cambiar:
@@ -110,8 +111,8 @@ tuapellido-service
 Busca `dockerhub-user` en:
 
 ```text
-pom.xml
-docker-compose.yml
+backend-student-service/pom.xml
+backend-student-service/docker-compose.yml
 k8s/victor-as241-deployment.yml
 docs/dockerhub.md
 ```

@@ -1,4 +1,4 @@
-package pe.edu.vallegrande.hackathon.student;
+package pe.edu.vallegrande.hackathon.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

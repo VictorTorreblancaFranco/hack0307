@@ -9,7 +9,7 @@ Prepare una base de microservicio Spring Boot con CRUD REST, H2 temporal, Docker
 ## Version de 1 minuto
 
 ```text
-El proyecto tiene un backend Spring Boot con arquitectura simple por capas: controller, service, repository y entity. Usa H2 como base temporal para que pueda correr localmente sin depender de servicios externos. El CRUD expone GET, POST, PUT y DELETE en /v1/api/student, con validaciones y logs por accion.
+El proyecto tiene un backend Spring Boot separado en la carpeta `backend-student-service` y ordenado por capas: config, rest, repository, service, service impl, model y dto. Usa H2 como base temporal para que pueda correr localmente sin depender de servicios externos. El CRUD expone GET, POST, PUT y DELETE en /v1/api/student, con validaciones y logs por accion.
 
 Para despliegue local se agrego Docker Compose con tres servicios: aplicacion, MySQL y nginx. Para Kubernetes se agregaron manifiestos de namespace, secret, deployment con tres replicas y service NodePort. Ademas, el puerto puede cambiarse por variable de entorno SERVER_PORT.
 

@@ -7,12 +7,13 @@ La idea no es memorizar todo: si el caso cambia, se adapta la entidad, los campo
 ## Documentacion clave
 
 - [Guia de emergencia](GUIA_MANANA.md)
+- [Backend empaquetado](backend-student-service/README.md)
 - [Comandos rapidos](docs/COMANDOS_RAPIDOS.md)
 - [Como adaptar si cambia el caso](docs/ADAPTAR_CASO.md)
 - [Evidencias de entrega](docs/EVIDENCIAS_ENTREGA.md)
 - [Como subir a GitHub](docs/GITHUB_ENTREGA.md)
 - [Explicacion para defensa](docs/EXPLICACION_DEFENSA.md)
-- [Peticiones HTTP de prueba](api/student.http)
+- [Peticiones HTTP de prueba](backend-student-service/api/student.http)
 
 ## Que cubre
 
@@ -24,13 +25,27 @@ La idea no es memorizar todo: si el caso cambia, se adapta la entidad, los campo
 ## Estructura principal
 
 ```text
-src/                         Codigo Spring Boot
-docker/                      Configuracion nginx
+backend-student-service/      Backend Spring Boot empaquetado
+backend-student-service/src/  Codigo Spring Boot
+backend-student-service/docker/ Configuracion nginx
 k8s/                         Manifiestos Kubernetes
 inn/                         Scripts de inteligencia de negocio
 docs/                        Documentacion de defensa y entrega
-api/student.http             Ejemplos de peticiones HTTP
+backend-student-service/api/student.http Ejemplos de peticiones HTTP
 outputs/aps_backlog/         Backlog PMBOK en Excel
+```
+
+## Estructura del backend
+
+```text
+backend-student-service/src/main/java/pe/edu/vallegrande/hackathon/
+config/       Manejo de errores y configuracion
+rest/         Controladores REST
+repository/   Repositorios JPA
+service/      Interfaces de servicio
+service/impl/ Implementaciones de servicio
+model/        Entidades
+dto/          Objetos Request/Response
 ```
 
 ## Backend Spring Boot
@@ -38,6 +53,7 @@ outputs/aps_backlog/         Backlog PMBOK en Excel
 Ejecutar localmente:
 
 ```bash
+cd backend-student-service
 mvn spring-boot:run
 ```
 
@@ -75,6 +91,7 @@ curl -X POST http://localhost:8090/v1/api/student \
 Pruebas:
 
 ```bash
+cd backend-student-service
 mvn test
 ```
 
@@ -83,6 +100,7 @@ mvn test
 Levantar app, MySQL y nginx:
 
 ```bash
+cd backend-student-service
 docker compose up -d --build
 ```
 

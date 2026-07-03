@@ -1,4 +1,4 @@
-package pe.edu.vallegrande.hackathon;
+package pe.edu.vallegrande.hackathon.config;
 
 import java.time.LocalDateTime;
 import java.util.Map;

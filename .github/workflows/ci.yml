@@ -2,9 +2,9 @@ name: Java CI
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "develop"]
   pull_request:
-    branches: ["main"]
+    branches: ["main", "develop"]
 
 jobs:
   test:
@@ -22,4 +22,5 @@ jobs:
           cache: maven
 
       - name: Run tests
+        working-directory: backend-student-service
         run: mvn test
