@@ -29,7 +29,7 @@ Ejemplo de body:
   "dni": "71234567",
   "firstName": "Ana",
   "lastName": "Flores",
-  "promotion": "232S5",
+  "promotion": "AS241",
   "date": "2025-12-05"
 }
 ```

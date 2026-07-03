@@ -1,4 +1,4 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: victor-232s5-namespace
+  name: victor-as241-namespace

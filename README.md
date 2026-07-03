@@ -1,4 +1,4 @@
-# Hackathon AS232 - Base adaptable de entrega
+# Hackathon AS241 - Base adaptable de entrega
 
 Proyecto preparado como base adaptable para una hackathon con tracks de microservicios, Docker, Kubernetes, BI y PMBOK.
 
@@ -60,7 +60,7 @@ Ejemplo `POST`:
 ```bash
 curl -X POST http://localhost:8090/v1/api/student \
   -H 'Content-Type: application/json' \
-  -d '{"dni":"71234567","firstName":"Ana","lastName":"Flores","promotion":"232S5","date":"2025-12-05"}'
+  -d '{"dni":"71234567","firstName":"Ana","lastName":"Flores","promotion":"AS241","date":"2025-12-05"}'
 ```
 
 Pruebas:
@@ -90,22 +90,22 @@ El `Dockerfile` principal usa etapa final `scratch` para cumplir el requerimient
 Aplicar recursos:
 
 ```bash
-kubectl apply -f k8s/victor-232s5-namespace.yml
-kubectl apply -f k8s/victor-232s5-secret.yml
-kubectl apply -f k8s/victor-232s5-deployment.yml
-kubectl apply -f k8s/victor-232s5-service.yml
+kubectl apply -f k8s/victor-as241-namespace.yml
+kubectl apply -f k8s/victor-as241-secret.yml
+kubectl apply -f k8s/victor-as241-deployment.yml
+kubectl apply -f k8s/victor-as241-service.yml
 ```
 
 Validar:
 
 ```bash
-kubectl get all -n victor-232s5-namespace
+kubectl get all -n victor-as241-namespace
 ```
 
 URLs:
 
 - NodePort: `http://localhost:30094/v1/api/student`
-- Port-forward: `kubectl port-forward -n victor-232s5-namespace svc/victor-232s5-service 8094:80`
+- Port-forward: `kubectl port-forward -n victor-as241-namespace svc/victor-as241-service 8094:80`
 - URL port-forward: `http://localhost:8094/v1/api/student`
 
 ## INN

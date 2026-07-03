@@ -45,16 +45,16 @@ Checklist:
 Formato:
 
 ```text
-TU_USUARIO/hf-232-01-victor-torreblanca
+TU_USUARIO/hf-241-01-victor-torreblanca
 ```
 
 ## Kubernetes
 
 Capturas recomendadas:
 
-- `kubectl get all -n victor-232s5-namespace`
-- `kubectl get pods -n victor-232s5-namespace`
-- `kubectl get svc -n victor-232s5-namespace`
+- `kubectl get all -n victor-as241-namespace`
+- `kubectl get pods -n victor-as241-namespace`
+- `kubectl get svc -n victor-as241-namespace`
 - Navegador con `http://localhost:8094/v1/api/student`
 
 Checklist:
@@ -104,4 +104,3 @@ Checklist:
 - [ ] Priorizacion.
 - [ ] Criterios de aceptacion.
 - [ ] Importado a Google Sheets si lo piden.
-

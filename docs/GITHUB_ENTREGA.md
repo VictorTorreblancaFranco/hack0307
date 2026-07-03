@@ -6,7 +6,7 @@
 2. Crea un repositorio nuevo, por ejemplo:
 
 ```text
-hackathon-as232-base
+hackathon-as241-base
 ```
 
 3. No marques README, porque este proyecto ya tiene uno.
@@ -15,7 +15,7 @@ hackathon-as232-base
 
 ```bash
 git add .
-git commit -m "Preparar base hackathon AS232"
+git commit -m "Preparar base hackathon AS241"
 git branch -M main
 git remote add origin URL_DEL_REPOSITORIO
 git push -u origin main
@@ -26,7 +26,7 @@ git push -u origin main
 ```bash
 git remote add origin URL_DEL_REPOSITORIO
 git add .
-git commit -m "Preparar base hackathon AS232"
+git commit -m "Preparar base hackathon AS241"
 git push -u origin main
 ```
 
@@ -64,4 +64,3 @@ git remote set-url origin URL_DEL_REPOSITORIO
 - `k8s/`
 - `inn/`
 - `outputs/aps_backlog/SIGE-PVM_Backlog_PMBOK.xlsx`
-

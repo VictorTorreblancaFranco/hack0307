@@ -138,8 +138,8 @@ Comandos:
 
 ```bash
 kubectl apply -f k8s/
-kubectl get all -n victor-232s5-namespace
-kubectl port-forward -n victor-232s5-namespace svc/victor-232s5-service 8094:80
+kubectl get all -n victor-as241-namespace
+kubectl port-forward -n victor-as241-namespace svc/victor-as241-service 8094:80
 ```
 
 Probar:
@@ -220,4 +220,3 @@ Si el tiempo es corto:
 4. Docker si alcanza.
 5. Kubernetes si lo piden explicitamente.
 6. BI/PMBOK solo si ese es el track asignado.
-

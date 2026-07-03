@@ -1,25 +1,25 @@
-# Kubernetes - Hackathon AS232
+# Kubernetes - Hackathon AS241
 
 Recursos creados:
 
-- `victor-232s5-namespace.yml`
-- `victor-232s5-secret.yml`
-- `victor-232s5-deployment.yml`
-- `victor-232s5-service.yml`
+- `victor-as241-namespace.yml`
+- `victor-as241-secret.yml`
+- `victor-as241-deployment.yml`
+- `victor-as241-service.yml`
 
 Aplicar:
 
 ```bash
-kubectl apply -f k8s/victor-232s5-namespace.yml
-kubectl apply -f k8s/victor-232s5-secret.yml
-kubectl apply -f k8s/victor-232s5-deployment.yml
-kubectl apply -f k8s/victor-232s5-service.yml
+kubectl apply -f k8s/victor-as241-namespace.yml
+kubectl apply -f k8s/victor-as241-secret.yml
+kubectl apply -f k8s/victor-as241-deployment.yml
+kubectl apply -f k8s/victor-as241-service.yml
 ```
 
 Validar pods y servicio:
 
 ```bash
-kubectl get all -n victor-232s5-namespace
+kubectl get all -n victor-as241-namespace
 ```
 
 URL por NodePort:
@@ -31,7 +31,7 @@ http://localhost:30094/v1/api/student
 Port-forward flexible:
 
 ```bash
-kubectl port-forward -n victor-232s5-namespace svc/victor-232s5-service 8094:80
+kubectl port-forward -n victor-as241-namespace svc/victor-as241-service 8094:80
 ```
 
 URL por port-forward:

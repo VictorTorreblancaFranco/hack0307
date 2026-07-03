@@ -31,7 +31,7 @@ curl http://localhost:8090/v1/api/student
 ```bash
 curl -X POST http://localhost:8090/v1/api/student \
   -H 'Content-Type: application/json' \
-  -d '{"dni":"71234567","firstName":"Ana","lastName":"Flores","promotion":"232S5","date":"2025-12-05"}'
+  -d '{"dni":"71234567","firstName":"Ana","lastName":"Flores","promotion":"AS241","date":"2025-12-05"}'
 ```
 
 ## 5. Probar PUT
@@ -39,7 +39,7 @@ curl -X POST http://localhost:8090/v1/api/student \
 ```bash
 curl -X PUT http://localhost:8090/v1/api/student/1 \
   -H 'Content-Type: application/json' \
-  -d '{"dni":"74859612","firstName":"Victor","lastName":"Torreblanca","promotion":"232S5","date":"2025-12-05"}'
+  -d '{"dni":"74859612","firstName":"Victor","lastName":"Torreblanca","promotion":"AS241","date":"2025-12-05"}'
 ```
 
 ## 6. Probar DELETE
@@ -72,8 +72,8 @@ docker compose down
 
 ```bash
 kubectl apply -f k8s/
-kubectl get all -n victor-232s5-namespace
-kubectl port-forward -n victor-232s5-namespace svc/victor-232s5-service 8094:80
+kubectl get all -n victor-as241-namespace
+kubectl port-forward -n victor-as241-namespace svc/victor-as241-service 8094:80
 ```
 
 URL:

@@ -15,11 +15,11 @@
     <artifactId>hackathon-student-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>hackathon-student-service</name>
-    <description>Microservicio base para Hackathon AS232</description>
+    <description>Microservicio base para Hackathon AS241</description>
 
     <properties>
         <java.version>21</java.version>
-        <spring-boot.build-image.imageName>dockerhub-user/hf-232-01-victor-torreblanca</spring-boot.build-image.imageName>
+        <spring-boot.build-image.imageName>dockerhub-user/hf-241-01-victor-torreblanca</spring-boot.build-image.imageName>
     </properties>
 
     <dependencies>

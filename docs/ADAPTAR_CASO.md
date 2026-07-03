@@ -54,7 +54,7 @@ Tambien actualiza:
 ```text
 README.md
 docker/nginx/default.conf
-k8s/victor-232s5-deployment.yml
+k8s/victor-as241-deployment.yml
 k8s/README.md
 docs/COMANDOS_RAPIDOS.md
 ```
@@ -81,19 +81,19 @@ No cambies `SERVER_PORT`; solo cambia el numero por defecto si te lo piden.
 Archivos:
 
 ```text
-k8s/victor-232s5-namespace.yml
-k8s/victor-232s5-secret.yml
-k8s/victor-232s5-deployment.yml
-k8s/victor-232s5-service.yml
+k8s/victor-as241-namespace.yml
+k8s/victor-as241-secret.yml
+k8s/victor-as241-deployment.yml
+k8s/victor-as241-service.yml
 ```
 
 Cambia estos nombres:
 
 ```text
-victor-232s5-namespace
-victor-232s5-secret
-victor-232s5-deployment
-victor-232s5-service
+victor-as241-namespace
+victor-as241-secret
+victor-as241-deployment
+victor-as241-service
 ```
 
 Por el formato que te pidan, por ejemplo:
@@ -112,7 +112,7 @@ Busca `dockerhub-user` en:
 ```text
 pom.xml
 docker-compose.yml
-k8s/victor-232s5-deployment.yml
+k8s/victor-as241-deployment.yml
 docs/dockerhub.md
 ```
 
@@ -160,4 +160,3 @@ Y cambia:
 - Historias de usuario.
 - Criterios de aceptacion.
 - Entregables PMBOK.
-

@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: dockerhub-user/hf-232-01-victor-torreblanca:latest
+    image: dockerhub-user/hf-241-01-victor-torreblanca:latest
     container_name: hackathon-student-api
     environment:
       SERVER_PORT: 8090

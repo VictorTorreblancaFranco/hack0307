@@ -1,17 +1,17 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: victor-232s5-deployment
-  namespace: victor-232s5-namespace
+  name: victor-as241-deployment
+  namespace: victor-as241-namespace
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: victor-232s5-student-api
+      app: victor-as241-student-api
   template:
     metadata:
       labels:
-        app: victor-232s5-student-api
+        app: victor-as241-student-api
     spec:
       securityContext:
         runAsNonRoot: true
@@ -19,13 +19,13 @@ spec:
         runAsGroup: 10001
       containers:
         - name: student-api
-          image: dockerhub-user/hf-232-01-victor-torreblanca:latest
+          image: dockerhub-user/hf-241-01-victor-torreblanca:latest
           imagePullPolicy: IfNotPresent
           env:
             - name: SERVER_PORT
               valueFrom:
                 secretKeyRef:
-                  name: victor-232s5-secret
+                  name: victor-as241-secret
                   key: SERVER_PORT
           ports:
             - name: http
