@@ -16,6 +16,7 @@ Checklist:
 - [ ] `PUT /v1/api/student/{id}` actualiza.
 - [ ] `DELETE /v1/api/student/{id}` elimina logicamente (`active=false`).
 - [ ] `PUT /v1/api/student/{id}/restore` restaura (`active=true`).
+- [ ] Las validaciones rechazan DNI invalido, nombres vacios, promocion invalida y fecha futura.
 - [ ] Los logs muestran acciones: invocar, registrar, actualizar, eliminar y restaurar.
 
 ## Docker / Docker Compose

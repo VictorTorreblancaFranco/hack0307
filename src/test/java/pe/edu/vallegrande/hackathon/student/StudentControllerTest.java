@@ -52,6 +52,30 @@ class StudentControllerTest {
     }
 
     @Test
+    void shouldRejectInvalidStudent() throws Exception {
+        String body = """
+                {
+                  "dni": "123",
+                  "firstName": "Ana123",
+                  "lastName": "",
+                  "promotion": "AS 241",
+                  "date": "2099-12-31"
+                }
+                """;
+
+        mockMvc.perform(post("/v1/api/student")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Datos invalidos"))
+                .andExpect(jsonPath("$.errors.dni").exists())
+                .andExpect(jsonPath("$.errors.firstName").exists())
+                .andExpect(jsonPath("$.errors.lastName").exists())
+                .andExpect(jsonPath("$.errors.promotion").exists())
+                .andExpect(jsonPath("$.errors.date").exists());
+    }
+
+    @Test
     void shouldSoftDeleteAndRestoreStudent() throws Exception {
         mockMvc.perform(delete("/v1/api/student/1"))
                 .andExpect(status().isNoContent());

@@ -7,8 +7,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
 @Entity
@@ -25,17 +27,24 @@ public class Student {
     private String dni;
 
     @NotBlank(message = "El nombre es obligatorio")
+    @Size(max = 80, message = "El nombre no debe superar 80 caracteres")
+    @Pattern(regexp = "^[\\p{L} ]+$", message = "El nombre solo debe contener letras y espacios")
     @Column(nullable = false, length = 80)
     private String firstName;
 
     @NotBlank(message = "El apellido es obligatorio")
+    @Size(max = 120, message = "El apellido no debe superar 120 caracteres")
+    @Pattern(regexp = "^[\\p{L} ]+$", message = "El apellido solo debe contener letras y espacios")
     @Column(nullable = false, length = 120)
     private String lastName;
 
     @NotBlank(message = "La promocion es obligatoria")
+    @Size(max = 20, message = "La promocion no debe superar 20 caracteres")
+    @Pattern(regexp = "^[A-Za-z0-9-]+$", message = "La promocion solo debe contener letras, numeros y guion")
     @Column(nullable = false, length = 20)
     private String promotion;
 
+    @NotNull(message = "La fecha es obligatoria")
     @PastOrPresent(message = "La fecha no puede estar en el futuro")
     @Column(nullable = false)
     private LocalDate date;

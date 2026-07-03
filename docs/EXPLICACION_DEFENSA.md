@@ -13,7 +13,9 @@ El proyecto tiene un backend Spring Boot con arquitectura simple por capas: cont
 
 Para despliegue local se agrego Docker Compose con tres servicios: aplicacion, MySQL y nginx. Para Kubernetes se agregaron manifiestos de namespace, secret, deployment con tres replicas y service NodePort. Ademas, el puerto puede cambiarse por variable de entorno SERVER_PORT.
 
-El CRUD es completo: registra, lista, edita, elimina logicamente con active=false y restaura con un endpoint restore.
+El CRUD es completo: registra, lista, edita, elimina logicamente con active=false y restaura con un endpoint restore. Tambien valida los campos principales: DNI de 8 digitos, nombres obligatorios, promocion valida y fecha no futura.
+
+Los errores de validacion devuelven una respuesta clara con `message` y un mapa `errors` por campo.
 
 Como entregables complementarios, hay scripts Python para calcular metricas y graficas de BI, y un backlog PMBOK en Excel para el caso de gestion vehicular municipal.
 ```

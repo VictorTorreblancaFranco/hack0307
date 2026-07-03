@@ -33,3 +33,15 @@ DELETE http://localhost:8090/v1/api/student/1
 
 ### Restaurar estudiante
 PUT http://localhost:8090/v1/api/student/1/restore
+
+### Validacion de datos invalidos
+POST http://localhost:8090/v1/api/student
+Content-Type: application/json
+
+{
+  "dni": "123",
+  "firstName": "Ana123",
+  "lastName": "",
+  "promotion": "AS 241",
+  "date": "2099-12-31"
+}

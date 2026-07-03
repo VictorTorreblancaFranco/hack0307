@@ -56,6 +56,14 @@ Metodos:
 - `DELETE /v1/api/student/{id}`
 - `PUT /v1/api/student/{id}/restore`
 
+Validaciones principales:
+
+- `dni`: obligatorio, 8 digitos y unico.
+- `firstName`: obligatorio, maximo 80 caracteres, solo letras y espacios.
+- `lastName`: obligatorio, maximo 120 caracteres, solo letras y espacios.
+- `promotion`: obligatoria, maximo 20 caracteres, letras/numeros/guion.
+- `date`: obligatoria y no futura.
+
 Ejemplo `POST`:
 
 ```bash
