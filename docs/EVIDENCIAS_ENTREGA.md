@@ -14,8 +14,9 @@ Checklist:
 - [ ] `GET /v1/api/student` devuelve JSON.
 - [ ] `POST /v1/api/student` registra.
 - [ ] `PUT /v1/api/student/{id}` actualiza.
-- [ ] `DELETE /v1/api/student/{id}` elimina.
-- [ ] Los logs muestran acciones: invocar, registrar, actualizar, eliminar.
+- [ ] `DELETE /v1/api/student/{id}` elimina logicamente (`active=false`).
+- [ ] `PUT /v1/api/student/{id}/restore` restaura (`active=true`).
+- [ ] Los logs muestran acciones: invocar, registrar, actualizar, eliminar y restaurar.
 
 ## Docker / Docker Compose
 

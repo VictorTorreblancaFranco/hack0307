@@ -13,6 +13,8 @@ El proyecto tiene un backend Spring Boot con arquitectura simple por capas: cont
 
 Para despliegue local se agrego Docker Compose con tres servicios: aplicacion, MySQL y nginx. Para Kubernetes se agregaron manifiestos de namespace, secret, deployment con tres replicas y service NodePort. Ademas, el puerto puede cambiarse por variable de entorno SERVER_PORT.
 
+El CRUD es completo: registra, lista, edita, elimina logicamente con active=false y restaura con un endpoint restore.
+
 Como entregables complementarios, hay scripts Python para calcular metricas y graficas de BI, y un backlog PMBOK en Excel para el caso de gestion vehicular municipal.
 ```
 
@@ -28,6 +30,12 @@ H2 se usa para ejecucion local rapida del microservicio, como pide el enunciado.
 El Dockerfile principal esta preparado para una imagen nativa con etapa final scratch, que reduce peso y evita usar una imagen base con sistema operativo completo. Tambien deje Dockerfile.jvm como alternativa practica si se necesita probar con JVM tradicional.
 ```
 
+## Si te preguntan por eliminar/restaurar
+
+```text
+El DELETE no borra el registro de la base. Hace borrado logico cambiando active a false. Para restaurar se usa PUT /v1/api/student/{id}/restore y active vuelve a true.
+```
+
 ## Si te preguntan que cambiarias si el caso cambia
 
 ```text
@@ -39,4 +47,3 @@ Cambiaría la entidad, los campos, el endpoint y los datos iniciales. La arquite
 ```text
 Los manifiestos incluyen namespace, secret, deployment con tres replicas y service NodePort. El deployment toma SERVER_PORT desde el secret y expone el contenedor en 8093. Luego se puede acceder por NodePort o port-forward.
 ```
-

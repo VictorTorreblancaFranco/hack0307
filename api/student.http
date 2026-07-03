@@ -30,3 +30,6 @@ Content-Type: application/json
 
 ### Eliminar estudiante
 DELETE http://localhost:8090/v1/api/student/1
+
+### Restaurar estudiante
+PUT http://localhost:8090/v1/api/student/1/restore

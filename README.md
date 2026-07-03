@@ -54,6 +54,7 @@ Metodos:
 - `POST /v1/api/student`
 - `PUT /v1/api/student/{id}`
 - `DELETE /v1/api/student/{id}`
+- `PUT /v1/api/student/{id}/restore`
 
 Ejemplo `POST`:
 

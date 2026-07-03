@@ -48,7 +48,15 @@ curl -X PUT http://localhost:8090/v1/api/student/1 \
 curl -X DELETE http://localhost:8090/v1/api/student/1
 ```
 
-## 7. Docker Compose
+El delete es logico: deja `active=false`.
+
+## 7. Probar restauracion
+
+```bash
+curl -X PUT http://localhost:8090/v1/api/student/1/restore
+```
+
+## 8. Docker Compose
 
 ```bash
 docker compose up -d --build
@@ -68,7 +76,7 @@ Apagar:
 docker compose down
 ```
 
-## 8. Kubernetes
+## 9. Kubernetes
 
 ```bash
 kubectl apply -f k8s/
@@ -82,14 +90,14 @@ URL:
 http://localhost:8094/v1/api/student
 ```
 
-## 9. BI
+## 10. BI
 
 ```bash
 python3 inn/pregunta_1_recaudacion.py
 python3 inn/pregunta_2_ingreso_por_categoria.py
 ```
 
-## 10. Archivos importantes
+## 11. Archivos importantes
 
 ```text
 README.md

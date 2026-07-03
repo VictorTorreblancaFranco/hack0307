@@ -118,18 +118,19 @@ docs/dockerhub.md
 
 Cambia por tu usuario real de Docker Hub.
 
-## Si piden restaurar en vez de eliminar
+## Si piden eliminar y restaurar
 
-La base actual hace `DELETE` fisico. Si piden restaurar, lo mas rapido es:
-
-1. Agregar campo `active` en la entidad.
-2. Cambiar `delete` para hacer `active = false`.
-3. Agregar endpoint `PUT /{id}/restore` para hacer `active = true`.
-
-Frase de defensa si no alcanza el tiempo:
+La base actual ya usa borrado logico:
 
 ```text
-La version base elimina fisicamente. Para restauracion se adapta con borrado logico agregando un campo active y un endpoint restore.
+DELETE /v1/api/student/{id}          active=false
+PUT /v1/api/student/{id}/restore     active=true
+```
+
+Frase de defensa:
+
+```text
+El registro no se elimina fisicamente. Se marca como inactivo y luego puede restaurarse.
 ```
 
 ## Si cambian el caso BI

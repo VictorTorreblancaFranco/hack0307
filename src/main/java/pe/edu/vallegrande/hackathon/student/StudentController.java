@@ -54,4 +54,9 @@ public class StudentController {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/{id}/restore")
+    public StudentResponse restore(@PathVariable Long id) {
+        return service.restore(id);
+    }
 }

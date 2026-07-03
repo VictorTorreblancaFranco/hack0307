@@ -8,7 +8,8 @@ public record StudentResponse(
         String firstName,
         String lastName,
         String promotion,
-        LocalDate date
+        LocalDate date,
+        boolean active
 ) {
 
     static StudentResponse from(Student student) {
@@ -18,7 +19,8 @@ public record StudentResponse(
                 student.getFirstName(),
                 student.getLastName(),
                 student.getPromotion(),
-                student.getDate()
+                student.getDate(),
+                student.isActive()
         );
     }
 }

@@ -1,8 +1,10 @@
 package pe.edu.vallegrande.hackathon.student;
 
 import static org.hamcrest.Matchers.hasItem;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -45,6 +47,21 @@ class StudentControllerTest {
                         .content(body))
                 .andExpect(status().isCreated())
                 .andExpect(header().exists("Location"))
-                .andExpect(jsonPath("$.dni").value("71234567"));
+                .andExpect(jsonPath("$.dni").value("71234567"))
+                .andExpect(jsonPath("$.active").value(true));
+    }
+
+    @Test
+    void shouldSoftDeleteAndRestoreStudent() throws Exception {
+        mockMvc.perform(delete("/v1/api/student/1"))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/v1/api/student/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.active").value(false));
+
+        mockMvc.perform(put("/v1/api/student/1/restore"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.active").value(true));
     }
 }

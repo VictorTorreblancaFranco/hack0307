@@ -43,6 +43,7 @@ public class StudentService {
 
         Student student = new Student();
         copy(request, student);
+        student.setActive(true);
         Student saved = repository.save(student);
         log.info("Registrar estudiante: dni={}, firstName={}, lastName={}, promotion={}",
                 saved.getDni(), saved.getFirstName(), saved.getLastName(), saved.getPromotion());
@@ -68,9 +69,20 @@ public class StudentService {
     @Transactional
     public void delete(Long id) {
         Student student = getStudent(id);
-        repository.delete(student);
+        student.setActive(false);
+        repository.save(student);
         log.info("Eliminar estudiante: id={}, dni={}, firstName={}, lastName={}, promotion={}",
                 student.getId(), student.getDni(), student.getFirstName(), student.getLastName(), student.getPromotion());
+    }
+
+    @Transactional
+    public StudentResponse restore(Long id) {
+        Student student = getStudent(id);
+        student.setActive(true);
+        Student restored = repository.save(student);
+        log.info("Restaurar estudiante: id={}, dni={}, firstName={}, lastName={}, promotion={}",
+                restored.getId(), restored.getDni(), restored.getFirstName(), restored.getLastName(), restored.getPromotion());
+        return StudentResponse.from(restored);
     }
 
     private Student getStudent(Long id) {
