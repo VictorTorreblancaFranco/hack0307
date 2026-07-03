@@ -1,0 +1,22 @@
+services:
+  student-api:
+    build:
+      context: ./backend-student-service
+      dockerfile: Dockerfile.jvm
+    image: student-api:latest
+    container_name: student-api
+    environment:
+      SERVER_PORT: 8090
+    ports:
+      - "8090:8090"
+
+  student-web:
+    build:
+      context: ./frontend-student-app
+      dockerfile: Dockerfile
+    image: student-web:latest
+    container_name: student-web
+    ports:
+      - "4200:80"
+    depends_on:
+      - student-api
