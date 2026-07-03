@@ -1,0 +1,158 @@
+<main class="shell">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Hackathon AS241</p>
+      <h1>Gestion de estudiantes</h1>
+      <p class="summary">
+        CRUD conectado al microservicio Spring Boot: registro, edicion, eliminacion logica y restauracion.
+      </p>
+    </div>
+
+    <div class="stats">
+      <div>
+        <span>{{ activeCount }}</span>
+        <small>Activos</small>
+      </div>
+      <div>
+        <span>{{ deletedCount }}</span>
+        <small>Eliminados</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <form class="panel form-panel" [formGroup]="form" (ngSubmit)="save()">
+      <div class="panel-title">
+        <div>
+          <p class="eyebrow">Formulario</p>
+          <h2>{{ editingId ? 'Editar estudiante' : 'Nuevo estudiante' }}</h2>
+        </div>
+        @if (editingId) {
+          <button class="ghost" type="button" (click)="cancelEdit()">Cancelar</button>
+        }
+      </div>
+
+      <label>
+        DNI
+        <input formControlName="dni" maxlength="8" placeholder="12345678" />
+        @if (fieldInvalid('dni')) {
+          <small>El DNI debe tener 8 digitos.</small>
+        }
+      </label>
+
+      <label>
+        Nombre
+        <input formControlName="firstName" placeholder="Victor" />
+        @if (fieldInvalid('firstName')) {
+          <small>Ingresa un nombre valido.</small>
+        }
+      </label>
+
+      <label>
+        Apellido
+        <input formControlName="lastName" placeholder="Torreblanca" />
+        @if (fieldInvalid('lastName')) {
+          <small>Ingresa un apellido valido.</small>
+        }
+      </label>
+
+      <label>
+        Promocion
+        <input formControlName="promotion" placeholder="AS241" />
+        @if (fieldInvalid('promotion')) {
+          <small>La promocion solo acepta letras, numeros y guion.</small>
+        }
+      </label>
+
+      <label>
+        Fecha
+        <input type="date" formControlName="date" />
+        @if (fieldInvalid('date')) {
+          <small>La fecha es obligatoria.</small>
+        }
+      </label>
+
+      <button class="primary" type="submit" [disabled]="loading">
+        {{ editingId ? 'Guardar cambios' : 'Registrar estudiante' }}
+      </button>
+
+      @if (message) {
+        <p class="notice success">{{ message }}</p>
+      }
+
+      @if (error) {
+        <p class="notice error">{{ error }}</p>
+      }
+    </form>
+
+    <section class="panel table-panel">
+      <div class="panel-title">
+        <div>
+          <p class="eyebrow">Registros</p>
+          <h2>Listado</h2>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Filtro de estado">
+          <button
+            type="button"
+            [class.active]="selectedStatus === 'active'"
+            (click)="selectedStatus = 'active'">
+            Activos
+          </button>
+          <button
+            type="button"
+            [class.active]="selectedStatus === 'deleted'"
+            (click)="selectedStatus = 'deleted'">
+            Eliminados
+          </button>
+        </div>
+      </div>
+
+      @if (loading) {
+        <p class="empty">Cargando informacion...</p>
+      } @else if (visibleStudents.length === 0) {
+        <p class="empty">No hay estudiantes en esta vista.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>DNI</th>
+                <th>Estudiante</th>
+                <th>Promocion</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (student of visibleStudents; track student.id) {
+                <tr>
+                  <td>{{ student.dni }}</td>
+                  <td>
+                    <strong>{{ student.firstName }} {{ student.lastName }}</strong>
+                  </td>
+                  <td>{{ student.promotion }}</td>
+                  <td>{{ student.date }}</td>
+                  <td>
+                    <span class="badge" [class.deleted]="!student.active">
+                      {{ student.active ? 'Activo' : 'Eliminado' }}
+                    </span>
+                  </td>
+                  <td class="actions">
+                    @if (student.active) {
+                      <button class="ghost" type="button" (click)="edit(student)">Editar</button>
+                      <button class="danger" type="button" (click)="delete(student)">Eliminar</button>
+                    } @else {
+                      <button class="ghost" type="button" (click)="restore(student)">Restaurar</button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </section>
+</main>

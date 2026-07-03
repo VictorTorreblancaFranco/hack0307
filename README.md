@@ -8,6 +8,7 @@ La idea no es memorizar todo: si el caso cambia, se adapta la entidad, los campo
 
 - [Guia de emergencia](GUIA_MANANA.md)
 - [Backend empaquetado](backend-student-service/README.md)
+- [Frontend Angular](frontend-student-app/README.md)
 - [Comandos rapidos](docs/COMANDOS_RAPIDOS.md)
 - [Como adaptar si cambia el caso](docs/ADAPTAR_CASO.md)
 - [Evidencias de entrega](docs/EVIDENCIAS_ENTREGA.md)
@@ -18,6 +19,7 @@ La idea no es memorizar todo: si el caso cambia, se adapta la entidad, los campo
 ## Que cubre
 
 - FRI / AEJ: microservicio Spring Boot con H2, CRUD `student`, Docker, Docker Compose y Kubernetes.
+- Frontend: aplicacion Angular 20 para registrar, editar, eliminar logicamente y restaurar estudiantes.
 - AD2: base CRUD lista para despliegue cloud y guia de evidencia.
 - INN: scripts Python por pregunta para procesar `infracciones-peru.xlsx` y generar metricas/graficas.
 - APS: backlog PMBOK en Excel listo para importar a Google Sheets.
@@ -28,6 +30,7 @@ La idea no es memorizar todo: si el caso cambia, se adapta la entidad, los campo
 backend-student-service/      Backend Spring Boot empaquetado
 backend-student-service/src/  Codigo Spring Boot
 backend-student-service/docker/ Configuracion nginx
+frontend-student-app/        Frontend Angular 20 del CRUD
 k8s/                         Manifiestos Kubernetes
 inn/                         Scripts de inteligencia de negocio
 docs/                        Documentacion de defensa y entrega
@@ -93,6 +96,35 @@ Pruebas:
 ```bash
 cd backend-student-service
 mvn test
+```
+
+## Frontend Angular
+
+Ejecutar localmente:
+
+```bash
+cd frontend-student-app
+npm install
+npm start
+```
+
+URL:
+
+```text
+http://localhost:4200
+```
+
+El frontend usa proxy hacia el backend local:
+
+```text
+http://localhost:8090/v1/api/student
+```
+
+Ejecutar frontend y backend con Docker:
+
+```bash
+cd frontend-student-app
+docker compose up -d --build
 ```
 
 ## Docker Compose
